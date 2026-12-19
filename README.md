@@ -24,7 +24,7 @@
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/base64-converter)](https://github.com/DoctorLai/base64-converter/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/base64-converter)](https://github.com/DoctorLai/base64-converter/pulls)
  
-A simple, privacy-friendly web tool to **encode or decode Base64** strings and files, right in your browser. Built with React, it offers a clean two-textarea interface — paste content to convert instantly, or upload files for encoding. The interface is available in **26 languages**, with light/dark themes, live counts, and one-click copy. Your data never leaves your device.
+A simple, privacy-friendly web tool to **encode or decode Base64** strings and files, right in your browser. Built with React, it offers a clean two-textarea interface — paste content to convert instantly, or upload files for encoding. The interface is available in **26 languages**, with light/dark themes, live counts, and one-click copy. The text and files you convert never leave your device.
  
 This tool also supports decoding of `.b64` files into their original binary form.
 
@@ -39,7 +39,7 @@ This tool also supports decoding of `.b64` files into their original binary form
 - **Dark Mode**: Toggle between light and dark themes.  
 - **Tab Support**: Proper indentation when using the "Tab" key in text areas.  
 - **Simple and Intuitive UI**: Clean interface that's beginner-friendly.  
-- **Easy Deployment**: Use `npm run build` and `npm run deploy` for production.  
+- **Automatic Deployment**: Pushes to `main` are deployed to GitHub Pages by the [Deploy workflow](.github/workflows/deploy.yml).  
  
 ## 🌐 Live Demo
  
@@ -112,7 +112,7 @@ npm run check
 | `npm run format` | Check formatting with Prettier. |
 | `npm run format:fix` | Auto-format the source with Prettier. |
 | `npm run check` | Run format + lint + coverage + build (everything). |
-| `npm run deploy` | Build and deploy to GitHub Pages. |
+| `npm run deploy` | Push a build to the `gh-pages` branch. The live site does not use it; see [deploy.yml](.github/workflows/deploy.yml). |
 
 ## ✨ Usage
 
@@ -136,6 +136,18 @@ npm run check
   - Click **Save File** to save the decoded content (in binary).
 
 Use the **🌞/🌙 toggle** on top to switch between Light and Dark mode.
+
+## 📈 Analytics and Ads
+
+Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+
+| Key | Purpose |
+| --- | ------- |
+| `googleAnalyticsEnabled` | Load the shared Google Analytics script. |
+| `adsenseEnabled` | Load Google AdSense. |
+| `adsenseClient` | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
+
+Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Policy](PRIVACY.md) for what these services may collect.
 
 ## 🤝 Contributing
 

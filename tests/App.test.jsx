@@ -11,6 +11,21 @@ import App from '../src/App';
 const INPUT = 'Input here...';
 const OUTPUT = 'Output appears here...';
 
+// Captures the Blob and file name that "Save File" hands to the browser.
+const mockSave = () => {
+  const saved = {};
+  URL.createObjectURL = vi.fn((blob) => {
+    saved.blob = blob;
+    return 'blob:mock';
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(
+    function () {
+      saved.filename = this.download;
+    }
+  );
+  return saved;
+};
+
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.dir = '';
@@ -250,6 +265,39 @@ describe('File handling', () => {
     fireEvent.click(screen.getByRole('button', { name: /Decode/ }));
     fireEvent.click(screen.getByRole('button', { name: /Save File/ }));
     expect(clickSpy).toHaveBeenCalled();
+  });
+
+  it('saves the exact decoded bytes, including bytes above 0x7F', async () => {
+    const saved = mockSave();
+    render(<App />);
+    // Base64 of the bytes [0xFF, 0x00, 0x80], which are not valid UTF-8.
+    fireEvent.change(screen.getByPlaceholderText(INPUT), {
+      target: { value: '/wCA' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Decode/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Save File/ }));
+    expect(saved.filename).toBe('output.bin');
+    expect([...new Uint8Array(await saved.blob.arrayBuffer())]).toEqual([
+      0xff, 0x00, 0x80,
+    ]);
+  });
+
+  it('saves an encoded file as .b64 after a previous decode', async () => {
+    const saved = mockSave();
+    render(<App />);
+    fireEvent.change(screen.getByPlaceholderText(INPUT), {
+      target: { value: 'AAECAw==' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Decode/ }));
+    const fileInput = document.querySelector('input[type="file"]');
+    const file = new File([new Uint8Array([72, 101, 108, 108, 111])], 'a.bin');
+    fireEvent.change(fileInput, { target: { files: [file] } });
+    await waitFor(() =>
+      expect(screen.getByPlaceholderText(OUTPUT)).toHaveValue('SGVsbG8=')
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Save File/ }));
+    expect(saved.filename).toBe('output.b64');
+    expect(await saved.blob.text()).toBe('SGVsbG8=');
   });
 
   it('shows an error when a .b64 file is invalid', async () => {
