@@ -39,7 +39,7 @@ This tool also supports decoding of `.b64` files into their original binary form
 - **Dark Mode**: Toggle between light and dark themes.  
 - **Tab Support**: Proper indentation when using the "Tab" key in text areas.  
 - **Simple and Intuitive UI**: Clean interface that's beginner-friendly.  
-- **Easy Deployment**: Use `npm run build` and `npm run deploy` for production.  
+- **Automatic Deployment**: Pushes to `main` are deployed to GitHub Pages by the [Deploy workflow](.github/workflows/deploy.yml).  
  
 ## 🌐 Live Demo
  
@@ -112,7 +112,7 @@ npm run check
 | `npm run format` | Check formatting with Prettier. |
 | `npm run format:fix` | Auto-format the source with Prettier. |
 | `npm run check` | Run format + lint + coverage + build (everything). |
-| `npm run deploy` | Build and deploy to GitHub Pages. |
+| `npm run deploy` | Push a build to the `gh-pages` branch. The live site does not use it; see [deploy.yml](.github/workflows/deploy.yml). |
 
 ## ✨ Usage
 
