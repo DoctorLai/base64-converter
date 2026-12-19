@@ -28,6 +28,14 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
   live site.
 
+### Fixed
+
+- **Save File** after **Decode** now saves the exact decoded bytes. Bytes above
+  `0x7F` were saved incorrectly, which corrupted binary data and non-ASCII text.
+- **Save File** after loading a file to encode now saves the Base64 output as
+  `.b64`. After an earlier binary decode, it saved a file containing only
+  `null`.
+
 ## [2026.7.11]
 
 ### Added
