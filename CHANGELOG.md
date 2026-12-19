@@ -16,12 +16,25 @@ versioned packages, releases are dated (`YYYY.M.D`).
   26 languages.
 - **Copy button for the source input**, in addition to the output.
 - The **app version** is now shown in the footer.
+- Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and
+  Google AdSense in production builds. Each can be switched on or off in
+  `site.config.json`, which also sets the AdSense client ID.
 
 ### Changed
 
 - Links are now rendered in yellow in dark mode for better contrast.
 - Refactored i18n so each language lives in its own JSON file under
   `src/lang/locales/` instead of a single module.
+- `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
+  live site.
+
+### Fixed
+
+- **Save File** after **Decode** now saves the exact decoded bytes. Bytes above
+  `0x7F` were saved incorrectly, which corrupted binary data and non-ASCII text.
+- **Save File** after loading a file to encode now saves the Base64 output as
+  `.b64`. After an earlier binary decode, it saved a file containing only
+  `null`.
 
 ## [2026.7.11]
 

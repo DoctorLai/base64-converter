@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-07-11_
+_Last updated: 2026-12-19_
 
 **Base64 Converter** is designed with privacy as a first principle.
 
@@ -8,11 +8,13 @@ _Last updated: 2026-07-11_
 
 - **Everything runs in your browser.** Encoding, decoding, and file conversion
   are performed entirely on your device using client-side JavaScript.
-- **We do not collect, store, or transmit your data.** The text you type and the
-  files you load **never leave your computer** and are never uploaded to any
-  server.
-- **No accounts, no tracking cookies.** The application does not require sign-in
-  and does not set advertising or analytics cookies.
+- **We do not collect, store, or transmit your text or files.** The text you
+  type and the files you load **never leave your computer** and are never
+  uploaded to any server.
+- **No accounts.** The application does not require sign-in.
+- **Analytics and ads.** The live site loads Google Analytics and Google
+  AdSense, which may use cookies. See
+  [Analytics and Advertising](#analytics-and-advertising).
 
 ## Data You Provide
 
@@ -30,6 +32,34 @@ The application uses your browser's `localStorage` only to remember your
 
 This information stays in your browser, is never transmitted, and can be cleared
 at any time via your browser settings.
+
+## Analytics and Advertising
+
+The live site loads two Google services. Each can be turned off in
+[`site.config.json`](site.config.json):
+
+- **Google Analytics** measures visits. The
+  [shared script](https://doctorlai.github.io/ga.js) from `doctorlai.github.io`
+  loads Google Tag Manager from `www.googletagmanager.com` on HTTPS pages.
+- **Google AdSense** shows ads using Google's script from
+  `pagead2.googlesyndication.com`.
+
+Google may receive your IP address, browser and device details, and the page
+URL. It may use cookies or similar technologies to measure visits and to
+deliver, measure, and personalize ads, subject to applicable consent choices.
+Base64 Converter does not pass the text or files you convert to these services.
+
+Third-party vendors, including Google, use cookies to serve ads based on your
+prior visits to this website or other websites. Google's use of advertising
+cookies enables it and its partners to serve ads to you based on your visits to
+this and/or other sites on the Internet. You can opt out of personalized
+advertising in Google's [Ads Settings](https://www.google.com/settings/ads), or
+opt out of some third-party vendors' use of cookies for personalized advertising
+at [www.aboutads.info](https://www.aboutads.info/choices/).
+
+See [how Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites),
+[Google's advertising privacy information](https://policies.google.com/technologies/ads),
+and the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## Hosting
 

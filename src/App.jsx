@@ -71,9 +71,7 @@ export default function App() {
       const bytes = Uint8Array.from(binaryStr, (c) => c.charCodeAt(0));
       const decoded = new TextDecoder('utf-8').decode(bytes);
       setOutput(decoded);
-      binaryOutputRef.current = Uint8Array.from(decoded, (c) =>
-        c.charCodeAt(0)
-      );
+      binaryOutputRef.current = bytes;
 
       if (isLikelyText(decoded)) {
         outputTypeRef.current = 'text';
@@ -139,6 +137,7 @@ export default function App() {
         setInput('');
         setOutput(base64);
         binaryOutputRef.current = null;
+        outputTypeRef.current = null;
       };
       reader.readAsArrayBuffer(file);
     }
