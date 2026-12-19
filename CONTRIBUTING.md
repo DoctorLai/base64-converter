@@ -25,7 +25,7 @@ uphold it.
 
 1. **Fork** the repository and clone your fork.
 2. Make sure you are using the Node.js version in [`.nvmrc`](.nvmrc)
-   (Node 20+). If you use `nvm`, run `nvm use`.
+   (Node 24.15.0 or later in the 24.x series). If you use `nvm`, run `nvm install`.
 3. Install dependencies:
 
    ```bash
