@@ -5,27 +5,38 @@ import {
   isLikelyText,
   arrayBufferToBase64,
 } from './functions';
-import { t, isRTL, getLanguageOptions, resolveInitialLang } from './lang';
+import {
+  t,
+  getLanguageOptions,
+  langFromPath,
+  langUrl,
+  resolveInitialLang,
+  setPageLang,
+} from './lang';
 import pkg from '../package.json';
-import './App.css';
 
 const LANGUAGE_OPTIONS = getLanguageOptions();
 
 const byteLength = (text) => new TextEncoder().encode(text).length;
 
-export default function App() {
+// `prerenderLang` is only passed at build time, when renderPages.jsx renders a
+// language's static page and there is no browser state to read.
+export default function App({ prerenderLang }) {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [copiedField, setCopiedField] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
+    if (prerenderLang) return false;
     const saved = localStorage.getItem('darkMode');
     return saved === 'true';
   });
-  const [lang, setLang] = useState(() =>
-    resolveInitialLang(
-      localStorage.getItem('lang'),
-      typeof navigator !== 'undefined' ? navigator.language : undefined
-    )
+  const [lang, setLang] = useState(
+    () =>
+      prerenderLang ??
+      resolveInitialLang(
+        langFromPath(location.pathname) ?? localStorage.getItem('lang'),
+        typeof navigator !== 'undefined' ? navigator.language : undefined
+      )
   );
 
   const fileInputRef = useRef(null);
@@ -39,12 +50,20 @@ export default function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem('lang', lang);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = isRTL(lang) ? 'rtl' : 'ltr';
-    }
+    setPageLang(document, lang);
   }, [lang]);
+
+  // Save only an explicit choice, so that opening a link to another language's
+  // page does not replace it.
+  const changeLang = (code) => {
+    setLang(code);
+    localStorage.setItem('lang', code);
+    history.replaceState(
+      history.state,
+      '',
+      new URL(langUrl(code)).pathname + location.search + location.hash
+    );
+  };
 
   const encodeBase64 = () => {
     try {
@@ -220,7 +239,7 @@ export default function App() {
               className='language-select'
               aria-label={tr('language')}
               value={lang}
-              onChange={(e) => setLang(e.target.value)}
+              onChange={(e) => changeLang(e.target.value)}
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -344,6 +363,15 @@ export default function App() {
             rel='noopener noreferrer'
           >
             Base64 Encoder/Decoder
+          </a>
+        </p>
+        <p>
+          <a
+            href='https://github.com/DoctorLai/base64-converter/blob/main/PRIVACY.md'
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Privacy Policy
           </a>
         </p>
         <p className='app-version' data-testid='app-version'>

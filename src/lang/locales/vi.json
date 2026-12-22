@@ -1,5 +1,8 @@
 {
   "title": "Bộ chuyển đổi Base64",
+  "pageTitle": "Công cụ mã hóa/giải mã Base64 hỗ trợ tệp",
+  "description": "Ứng dụng web đơn giản để mã hóa và giải mã văn bản và tệp ở định dạng Base64.",
+  "keywords": "Base64, mã hóa Base64, giải mã Base64, tải tệp lên, ứng dụng web",
   "encode": "Mã hóa",
   "decode": "Giải mã",
   "loadFile": "Tải tệp",

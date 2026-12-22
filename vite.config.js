@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, runnerImport } from 'vite';
 import react from '@vitejs/plugin-react';
 import siteConfig from './site.config.json' with { type: 'json' };
 import { siteTags } from './src/siteTags.js';
@@ -13,6 +13,21 @@ export default defineConfig({
       name: 'site-tags',
       apply: 'build',
       transformIndexHtml: () => siteTags(siteConfig),
+    },
+    {
+      // Replaces the empty index.html with one static page per language and
+      // adds sitemap.xml.
+      name: 'localized-pages',
+      apply: 'build',
+      enforce: 'post',
+      async generateBundle(_, bundle) {
+        const { module } = await runnerImport('./src/renderPages.jsx');
+        const index = bundle['index.html'];
+        for (const file of module.renderPages(index.source)) {
+          if (file.fileName === 'index.html') index.source = file.source;
+          else this.emitFile({ type: 'asset', ...file });
+        }
+      },
     },
   ],
   build: {

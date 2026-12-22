@@ -28,6 +28,7 @@ const mockSave = () => {
 
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, '', '/base64-converter/');
   document.documentElement.dir = '';
   document.documentElement.lang = '';
 });
@@ -149,6 +150,32 @@ describe('Internationalization', () => {
     });
     expect(document.documentElement.dir).toBe('rtl');
     expect(document.documentElement.lang).toBe('ar');
+  });
+
+  it('opens in the language of the page URL and keeps the saved choice', () => {
+    localStorage.setItem('lang', 'de');
+    history.replaceState(null, '', '/base64-converter/zh-TW/');
+    render(<App />);
+    expect(screen.getByRole('button', { name: /編碼/ })).toBeInTheDocument();
+    expect(localStorage.getItem('lang')).toBe('de');
+  });
+
+  it('updates the page URL and title without clearing the input', () => {
+    history.replaceState(null, '', '/base64-converter/?ref=demo#top');
+    render(<App />);
+    const input = screen.getByPlaceholderText(INPUT);
+    fireEvent.change(input, { target: { value: 'abc' } });
+
+    const select = screen.getByRole('combobox');
+    fireEvent.change(select, { target: { value: 'fr' } });
+    expect(location.href).toBe(
+      `${location.origin}/base64-converter/fr/?ref=demo#top`
+    );
+    expect(document.title).toMatch(/^Encodeur\/décodeur Base64/);
+    expect(input).toHaveValue('abc');
+
+    fireEvent.change(select, { target: { value: 'en' } });
+    expect(location.pathname).toBe('/base64-converter/');
   });
 });
 

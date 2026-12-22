@@ -4,6 +4,7 @@ import {
   isRTL,
   isSupported,
   getLanguageOptions,
+  langFromPath,
   resolveInitialLang,
   DEFAULT_LANG,
 } from '../src/lang';
@@ -68,6 +69,14 @@ describe('i18n helpers', () => {
     expect(resolveInitialLang(null, 'zh-TW')).toBe('zh-TW');
     expect(resolveInitialLang(null, 'zh-tw')).toBe('zh-TW');
     expect(resolveInitialLang(null, 'zh-CN')).toBe('zh');
+  });
+
+  it('reads the language from a page path', () => {
+    expect(langFromPath('/base64-converter/zh-TW/')).toBe('zh-TW');
+    expect(langFromPath('/base64-converter/fr/index.html')).toBe('fr');
+    expect(langFromPath('/base64-converter/')).toBeNull();
+    expect(langFromPath('/base64-converter/index.html')).toBeNull();
+    expect(langFromPath('/base64-converter/xx/')).toBeNull();
   });
 });
 

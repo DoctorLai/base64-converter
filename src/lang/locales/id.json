@@ -1,5 +1,8 @@
 {
   "title": "Konverter Base64",
+  "pageTitle": "Enkoder/Dekoder Base64 dengan Dukungan Berkas",
+  "description": "Aplikasi web sederhana untuk mengenkode dan mendekode teks dan berkas dalam format Base64.",
+  "keywords": "Base64, enkoder Base64, dekoder Base64, unggah berkas, aplikasi web",
   "encode": "Enkode",
   "decode": "Dekode",
   "loadFile": "Muat Berkas",
