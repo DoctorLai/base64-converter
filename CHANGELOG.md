@@ -35,6 +35,8 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - **Save File** after loading a file to encode now saves the Base64 output as
   `.b64`. After an earlier binary decode, it saved a file containing only
   `null`.
+- The **Copy** buttons no longer cover the start of the text in Arabic, Persian,
+  and Urdu.
 
 ## [2026.7.11]
 
