@@ -19,6 +19,11 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and
   Google AdSense in production builds. Each can be switched on or off in
   `site.config.json`, which also sets the AdSense client ID.
+- A static page for each language, such as `/zh/`, with the translated text,
+  title, description, and keywords in the HTML source, plus canonical and
+  `hreflang` links.
+- `sitemap.xml`, written by the build, which lists every language page.
+- **Privacy Policy** link in the footer.
 
 ### Changed
 
@@ -27,6 +32,8 @@ versioned packages, releases are dated (`YYYY.M.D`).
   `src/lang/locales/` instead of a single module.
 - `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
   live site.
+- Selecting a language now updates the page URL. A language page opens in its
+  own language without changing the saved choice.
 
 ### Fixed
 
@@ -37,6 +44,7 @@ versioned packages, releases are dated (`YYYY.M.D`).
   `null`.
 - The **Copy** buttons no longer cover the start of the text in Arabic, Persian,
   and Urdu.
+- Removed the broken DeepWiki badge from the README.
 
 ## [2026.7.11]
 

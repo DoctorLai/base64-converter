@@ -2,7 +2,6 @@
 <!-- Build & docs -->
 [![CI](https://github.com/DoctorLai/base64-converter/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/base64-converter/actions/workflows/ci.yaml)
 [![Test Coverage](https://github.com/DoctorLai/base64-converter/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/base64-converter/actions/workflows/coverage.yaml)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/base64-converter)
 
 <!-- Project info -->
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/base64-converter?color=blue)](LICENSE)
@@ -139,7 +138,7 @@ Use the **🌞/🌙 toggle** on top to switch between Light and Dark mode.
 
 ## 📈 Analytics and Ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+Production builds add two Google scripts to the `<head>` of every page: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
 
 | Key | Purpose |
 | --- | ------- |
@@ -148,6 +147,14 @@ Production builds add two Google scripts to the `<head>` of `index.html`: the [s
 | `adsenseClient` | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
 
 Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Policy](PRIVACY.md) for what these services may collect.
+
+## 🌍 Languages and SEO
+
+`npm run build` writes a static page for each language: English at the site root, and the others in subdirectories such as [`/zh/`](https://doctorlai.github.io/base64-converter/zh/) for Simplified Chinese. Each page has its translated text, title, description, keywords, canonical URL, and `hreflang` links in the HTML source. The text comes from [src/lang/locales](src/lang/locales), and the site address comes from `homepage` in [package.json](package.json).
+
+A language page opens in that language. The site root uses your last selected language, or the browser language if you have not selected one. Selecting a language updates the URL without reloading the page.
+
+The build also writes [`sitemap.xml`](https://doctorlai.github.io/base64-converter/sitemap.xml), which lists every language page. Submit it in [Google Search Console](https://search.google.com/search-console): crawlers only read `robots.txt` at the root of `doctorlai.github.io`, which this repository does not control.
 
 ## 🤝 Contributing
 

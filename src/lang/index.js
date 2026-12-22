@@ -1,9 +1,12 @@
+import { homepage } from '../../package.json';
 import {
   translations,
   languageNames,
   DEFAULT_LANG,
   RTL_LANGUAGES,
 } from './translations';
+
+const SITE_URL = `${homepage}/`;
 
 /**
  * Translate a key for the given language, falling back to the default
@@ -80,6 +83,50 @@ export function resolveInitialLang(saved, browserLang) {
     }
   }
   return DEFAULT_LANG;
+}
+
+/**
+ * Return the public URL of a language's page: the site root for the default
+ * language, and a subdirectory such as `zh-TW/` for the others.
+ *
+ * @param {string} lang - The language code.
+ * @returns {string}
+ */
+export function langUrl(lang) {
+  return lang === DEFAULT_LANG ? SITE_URL : `${SITE_URL}${lang}/`;
+}
+
+/**
+ * Return the language of a page path such as `/base64-converter/zh-TW/`, or
+ * null if the path does not name a supported language.
+ *
+ * @param {string} pathname - The page path (e.g. `location.pathname`).
+ * @returns {string|null}
+ */
+export function langFromPath(pathname) {
+  const [code] = pathname.slice(new URL(SITE_URL).pathname.length).split('/');
+  return isSupported(code) ? code : null;
+}
+
+/**
+ * Set the language, direction, title, and metadata of a page. The build uses
+ * this for the static pages, and the app uses it when the language changes.
+ *
+ * @param {Document} doc - The document to update.
+ * @param {string} lang - The language code.
+ */
+export function setPageLang(doc, lang) {
+  doc.documentElement.lang = lang;
+  doc.documentElement.dir = isRTL(lang) ? 'rtl' : 'ltr';
+  doc.title = t(lang, 'pageTitle');
+  for (const name of ['description', 'keywords']) {
+    doc
+      .querySelector(`meta[name="${name}"]`)
+      ?.setAttribute('content', t(lang, name));
+  }
+  doc
+    .querySelector('link[rel="canonical"]')
+    ?.setAttribute('href', langUrl(lang));
 }
 
 export { DEFAULT_LANG, RTL_LANGUAGES };

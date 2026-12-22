@@ -1,5 +1,8 @@
 {
   "title": "Base64 Dönüştürücü",
+  "pageTitle": "Dosya Destekli Base64 Kodlayıcı/Kod Çözücü",
+  "description": "Metin ve dosyaları Base64 biçiminde kodlamak ve çözmek için basit bir web uygulaması.",
+  "keywords": "Base64, Base64 kodlayıcı, Base64 kod çözücü, dosya yükleme, web uygulaması",
   "encode": "Kodla",
   "decode": "Kodu Çöz",
   "loadFile": "Dosya Yükle",
