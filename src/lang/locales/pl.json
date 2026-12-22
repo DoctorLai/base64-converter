@@ -1,5 +1,8 @@
 {
   "title": "Konwerter Base64",
+  "pageTitle": "Koder/dekoder Base64 z obsługą plików",
+  "description": "Prosta aplikacja internetowa do kodowania i dekodowania tekstu oraz plików w formacie Base64.",
+  "keywords": "Base64, koder Base64, dekoder Base64, przesyłanie plików, aplikacja internetowa",
   "encode": "Koduj",
   "decode": "Dekoduj",
   "loadFile": "Wczytaj plik",

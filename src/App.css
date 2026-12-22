@@ -238,7 +238,7 @@ footer a.link {
 .copy-button {
   position: absolute;
   top: 0.5rem;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   margin: 0;
   padding: 0.3rem 0.6rem;
   font-size: 0.85rem;

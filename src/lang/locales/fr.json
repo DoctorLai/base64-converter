@@ -1,5 +1,8 @@
 {
   "title": "Convertisseur Base64",
+  "pageTitle": "Encodeur/décodeur Base64 avec prise en charge des fichiers",
+  "description": "Une application web simple pour encoder et décoder du texte et des fichiers au format Base64.",
+  "keywords": "Base64, encodeur Base64, décodeur Base64, import de fichiers, application web",
   "encode": "Encoder",
   "decode": "Décoder",
   "loadFile": "Charger un fichier",

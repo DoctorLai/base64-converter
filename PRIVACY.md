@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-22_
 
 **Base64 Converter** is designed with privacy as a first principle.
 
@@ -30,8 +30,10 @@ The application uses your browser's `localStorage` only to remember your
 - Your **dark / light mode** choice.
 - Your selected **interface language**.
 
-This information stays in your browser, is never transmitted, and can be cleared
-at any time via your browser settings.
+These preferences stay in your browser and can be cleared at any time via your
+browser settings. The page URL can identify the interface language (for example,
+`/base64-converter/fr/` for French), so GitHub Pages and the Google services
+below may receive it.
 
 ## Analytics and Advertising
 
