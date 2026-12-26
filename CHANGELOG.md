@@ -66,6 +66,7 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - Removed the unused `crypto`, `crypto-browserify`, and `js-yaml` packages. This
   clears every `npm audit` finding in the runtime dependencies. The published
   site never included their code.
+- The CI workflow's `GITHUB_TOKEN` is now read-only.
 
 ## [2026.7.11]
 
