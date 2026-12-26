@@ -61,6 +61,12 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - The page no longer scrolls sideways, and the footer has enough contrast in
   both themes.
 
+### Security
+
+- Removed the unused `crypto`, `crypto-browserify`, and `js-yaml` packages. This
+  clears every `npm audit` finding in the runtime dependencies. The published
+  site never included their code.
+
 ## [2026.7.11]
 
 ### Added

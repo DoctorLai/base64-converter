@@ -38,12 +38,4 @@ export default defineConfig({
   define: {
     'process.env': {},
   },
-  optimizeDeps: {
-    include: ['crypto-browserify'],
-  },
-  resolve: {
-    alias: {
-      crypto: 'crypto-browserify',
-    },
-  },
 });
