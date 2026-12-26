@@ -24,6 +24,8 @@ versioned packages, releases are dated (`YYYY.M.D`).
   `hreflang` links.
 - `sitemap.xml`, written by the build, which lists every language page.
 - **Privacy Policy** link in the footer.
+- A [tutorial](https://doctorlai.github.io/base64-converter/docs/) in English,
+  linked from the footer and listed in `sitemap.xml`.
 
 ### Changed
 

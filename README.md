@@ -44,6 +44,8 @@ This tool also supports decoding of `.b64` files into their original binary form
  
 Try it out on GitHub Pages: [Base64 Converter](https://doctorlai.github.io/base64-converter/)
 
+New to Base64? Read the [tutorial](https://doctorlai.github.io/base64-converter/docs/).
+
 ![image](https://github.com/user-attachments/assets/d17ed6ea-eef5-4616-8025-07a2ce861013)
 
 Please note: this is the open source version of this online tool: [Base64 Encoder/Decoder (Javascript) for Text/Binary Files](https://rot47.net/base64encoder.html)
@@ -154,7 +156,9 @@ Set a switch to `false` to remove that script; the two are independent. The buil
 
 A language page opens in that language. The site root uses your last selected language, or the browser language if you have not selected one. Selecting a language updates the URL without reloading the page.
 
-The build also writes [`sitemap.xml`](https://doctorlai.github.io/base64-converter/sitemap.xml), which lists every language page. Submit it in [Google Search Console](https://search.google.com/search-console): crawlers only read `robots.txt` at the root of `doctorlai.github.io`, which this repository does not control.
+The build also writes [`sitemap.xml`](https://doctorlai.github.io/base64-converter/sitemap.xml), which lists every language page and the tutorial. Submit it in [Google Search Console](https://search.google.com/search-console): crawlers only read `robots.txt` at the root of `doctorlai.github.io`, which this repository does not control.
+
+The tutorial, [docs/index.html](docs/index.html), is in English only and is published at [`/docs/`](https://doctorlai.github.io/base64-converter/docs/).
 
 ## 🤝 Contributing
 
@@ -184,6 +188,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## 📚 Documentation
 
+- [Tutorial](https://doctorlai.github.io/base64-converter/docs/)
 - [AI-generated wiki (DeepWiki)](https://deepwiki.com/DoctorLai/base64-converter)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)

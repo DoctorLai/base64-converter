@@ -32,6 +32,8 @@ export default defineConfig({
   ],
   build: {
     outDir: 'dist',
+    // List new pages in the sitemap too (see src/renderPages.jsx).
+    rolldownOptions: { input: ['index.html', 'docs/index.html'] },
   },
   define: {
     'process.env': {},

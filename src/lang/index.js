@@ -8,6 +8,9 @@ import {
 
 const SITE_URL = `${homepage}/`;
 
+// The tutorial, docs/index.html, which is in English only.
+export const DOCS_URL = `${SITE_URL}docs/`;
+
 /**
  * Translate a key for the given language, falling back to the default
  * language and finally to the key itself if it is missing.

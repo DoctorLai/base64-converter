@@ -4,6 +4,8 @@ Thanks for using **Base64 Converter**! Here is how to get help.
 
 ## 📖 Documentation
 
+- [Tutorial](https://doctorlai.github.io/base64-converter/docs/) — how to convert
+  text and files, and how to fix decoding errors.
 - [README](README.md) — features, installation, and usage.
 - [AI-generated wiki (DeepWiki)](https://deepwiki.com/DoctorLai/base64-converter).
 

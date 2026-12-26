@@ -7,6 +7,7 @@ import {
 } from './functions';
 import {
   t,
+  DOCS_URL,
   getLanguageOptions,
   langFromPath,
   langUrl,
@@ -363,6 +364,15 @@ export default function App({ prerenderLang }) {
             rel='noopener noreferrer'
           >
             Base64 Encoder/Decoder
+          </a>
+        </p>
+        <p>
+          <a
+            href={new URL(DOCS_URL).pathname}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Tutorial
           </a>
         </p>
         <p>
