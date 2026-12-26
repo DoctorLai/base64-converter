@@ -71,6 +71,13 @@ describe('i18n helpers', () => {
     expect(resolveInitialLang(null, 'zh-CN')).toBe('zh');
   });
 
+  it('resolves other Traditional Chinese browser languages to zh-TW', () => {
+    for (const locale of ['zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-HK']) {
+      expect(resolveInitialLang(null, locale), locale).toBe('zh-TW');
+    }
+    expect(resolveInitialLang(null, 'zh-Hans-HK')).toBe('zh');
+  });
+
   it('reads the language from a page path', () => {
     expect(langFromPath('/base64-converter/zh-TW/')).toBe('zh-TW');
     expect(langFromPath('/base64-converter/fr/index.html')).toBe('fr');

@@ -81,6 +81,8 @@ export function resolveInitialLang(saved, browserLang) {
       const bcp47 = `${primary.toLowerCase()}-${region.toUpperCase()}`;
       if (isSupported(bcp47)) return bcp47;
     }
+    // These are Traditional Chinese too, but share only "zh" with "zh-TW".
+    if (/^zh-(hant|hk|mo)\b/i.test(browserLang)) return 'zh-TW';
     if (primary && isSupported(primary.toLowerCase())) {
       return primary.toLowerCase();
     }

@@ -236,7 +236,7 @@ export default function App({ prerenderLang }) {
 
   return (
     <div className={`container ${darkMode ? 'dark' : 'light'}`}>
-      <div>
+      <main>
         <div className='top-bar'>
           <h1>{`🔐 ${tr('title')}`}</h1>
           <label className='language-picker'>
@@ -327,7 +327,7 @@ export default function App({ prerenderLang }) {
           ref={fileInputRef}
           onChange={onFileChange}
         />
-      </div>
+      </main>
 
       <footer>
         <p>

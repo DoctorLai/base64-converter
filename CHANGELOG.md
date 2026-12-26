@@ -54,6 +54,12 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - The page is no longer blank when the browser blocks `localStorage`.
 - <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of the input instead of
   inserting a tab.
+- Browsers set to Hong Kong, Macau, or another Traditional Chinese locale now
+  get Traditional Chinese instead of Simplified Chinese.
+- In Arabic, Persian, and Urdu, Base64 such as `SGVsbG8=` is no longer shown with
+  its `=` at the start.
+- The page no longer scrolls sideways, and the footer has enough contrast in
+  both themes.
 
 ## [2026.7.11]
 
