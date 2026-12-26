@@ -33,7 +33,7 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - Refactored i18n so each language lives in its own JSON file under
   `src/lang/locales/` instead of a single module.
 - `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
-  live site.
+  live site, and how to convert secrets without them.
 - Selecting a language now updates the page URL. A language page opens in its
   own language without changing the saved choice.
 

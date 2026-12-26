@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-26_
 
 **Base64 Converter** is designed with privacy as a first principle.
 
@@ -8,9 +8,8 @@ _Last updated: 2026-12-22_
 
 - **Everything runs in your browser.** Encoding, decoding, and file conversion
   are performed entirely on your device using client-side JavaScript.
-- **We do not collect, store, or transmit your text or files.** The text you
-  type and the files you load **never leave your computer** and are never
-  uploaded to any server.
+- **We do not collect, store, or transmit your text or files.** The converter
+  never uploads the text you type or the files you load to any server.
 - **No accounts.** The application does not require sign-in.
 - **Analytics and ads.** The live site loads Google Analytics and Google
   AdSense, which may use cookies. See
@@ -50,6 +49,10 @@ Google may receive your IP address, browser and device details, and the page
 URL. It may use cookies or similar technologies to measure visits and to
 deliver, measure, and personalize ads, subject to applicable consent choices.
 Base64 Converter does not pass the text or files you convert to these services.
+Their scripts do run on the same page as the converter, so they could
+technically read what you enter. To convert passwords or other secrets without
+them, [run the app on your own computer](README.md#-installation): `npm run dev`
+loads neither service.
 
 Third-party vendors, including Google, use cookies to serve ads based on your
 prior visits to this website or other websites. Google's use of advertising
