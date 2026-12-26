@@ -20,6 +20,23 @@ const LANGUAGE_OPTIONS = getLanguageOptions();
 
 const byteLength = (text) => new TextEncoder().encode(text).length;
 
+// localStorage throws when the browser blocks it. The app works without it.
+const loadSetting = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const saveSetting = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+};
+
 // `prerenderLang` is only passed at build time, when renderPages.jsx renders a
 // language's static page and there is no browser state to read.
 export default function App({ prerenderLang }) {
@@ -28,14 +45,14 @@ export default function App({ prerenderLang }) {
   const [copiedField, setCopiedField] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     if (prerenderLang) return false;
-    const saved = localStorage.getItem('darkMode');
+    const saved = loadSetting('darkMode');
     return saved === 'true';
   });
   const [lang, setLang] = useState(
     () =>
       prerenderLang ??
       resolveInitialLang(
-        langFromPath(location.pathname) ?? localStorage.getItem('lang'),
+        langFromPath(location.pathname) ?? loadSetting('lang'),
         typeof navigator !== 'undefined' ? navigator.language : undefined
       )
   );
@@ -47,7 +64,7 @@ export default function App({ prerenderLang }) {
   const tr = (key) => t(lang, key);
 
   useEffect(() => {
-    localStorage.setItem('darkMode', darkMode);
+    saveSetting('darkMode', darkMode);
   }, [darkMode]);
 
   useEffect(() => {
@@ -58,7 +75,7 @@ export default function App({ prerenderLang }) {
   // page does not replace it.
   const changeLang = (code) => {
     setLang(code);
-    localStorage.setItem('lang', code);
+    saveSetting('lang', code);
     history.replaceState(
       history.state,
       '',
@@ -70,10 +87,8 @@ export default function App({ prerenderLang }) {
     try {
       const encoded = encodeToBase64(unescape(encodeURIComponent(input)));
       setOutput(encoded);
-      binaryOutputRef.current = Uint8Array.from(encoded, (c) =>
-        c.charCodeAt(0)
-      );
-      outputTypeRef.current = 'text';
+      binaryOutputRef.current = null;
+      outputTypeRef.current = null;
     } catch (error) {
       setOutput('Error encoding to Base64: ' + error.message);
       binaryOutputRef.current = null;
@@ -114,6 +129,8 @@ export default function App({ prerenderLang }) {
   const onFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    // Otherwise choosing the same file again would not fire a change event.
+    e.target.value = '';
 
     const reader = new FileReader();
 
@@ -127,21 +144,8 @@ export default function App({ prerenderLang }) {
           const decoded = decodeFromBase64(base64);
           const binary = Uint8Array.from(decoded, (c) => c.charCodeAt(0));
           binaryOutputRef.current = binary;
-          outputTypeRef.current = 'binary';
-
-          // Check if the decoded content is likely text
-          const isText = isLikelyText(decoded);
-
-          if (isText) {
-            outputTypeRef.current = 'text';
-            // utf-8
-            const utf8Decoder = new TextDecoder('utf-8');
-            const decodedText = utf8Decoder.decode(binary);
-            setOutput(decodedText);
-          } else {
-            outputTypeRef.current = 'binary';
-            setOutput(decoded);
-          }
+          outputTypeRef.current = isLikelyText(decoded) ? 'text' : 'binary';
+          setOutput(new TextDecoder('utf-8').decode(binary));
         } catch {
           setOutput('Error decoding .b64 file.');
           binaryOutputRef.current = null;
@@ -218,7 +222,8 @@ export default function App({ prerenderLang }) {
   };
 
   const handleInputKeyDown = (e) => {
-    if (e.key !== 'Tab') return;
+    // Shift+Tab still moves focus, so keyboard users can leave the box.
+    if (e.key !== 'Tab' || e.shiftKey) return;
     e.preventDefault();
     const target = e.target;
     const start = target.selectionStart;

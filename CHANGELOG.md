@@ -47,6 +47,13 @@ versioned packages, releases are dated (`YYYY.M.D`).
 - The **Copy** buttons no longer cover the start of the text in Arabic, Persian,
   and Urdu.
 - Removed the broken DeepWiki badge from the README.
+- Loading a `.b64` file no longer garbles non-ASCII text.
+- **Save File** after **Encode** now saves `output.b64`, not `output.txt`, which
+  **Load File** encoded a second time.
+- **Load File** now works when you choose the same file twice in a row.
+- The page is no longer blank when the browser blocks `localStorage`.
+- <kbd>Shift</kbd> + <kbd>Tab</kbd> now moves focus out of the input instead of
+  inserting a tab.
 
 ## [2026.7.11]
 
