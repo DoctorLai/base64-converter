@@ -80,7 +80,7 @@ export default [
 
   // Config and tooling files (node).
   {
-    files: ['*.config.js', 'babel.config.js'],
+    files: ['*.config.js'],
     languageOptions: {
       sourceType: 'module',
       globals: { ...globals.node },
