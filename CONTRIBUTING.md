@@ -92,7 +92,9 @@ To add or improve a language:
 2. Add the language's native display name to `languageNames` in
    [`src/lang/translations.js`](src/lang/translations.js) — and add its code to
    `RTL_LANGUAGES` there if it is written right-to-left.
-3. Run `npm run test` — the i18n tests verify that every locale defines all keys.
+3. For a new language, update the number of languages in the
+   [README](README.md) and in [`tests/i18n.test.js`](tests/i18n.test.js).
+4. Run `npm run test` — the i18n tests verify that every locale defines all keys.
 
 ## Commit Messages
 
