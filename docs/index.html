@@ -18,6 +18,11 @@
     />
     <link rel="stylesheet" href="/src/App.css" />
     <style>
+      /* The theme cannot change on this page, so do not fade into it on load. */
+      body.container {
+        transition: none;
+      }
+
       main,
       footer {
         max-width: 45rem;
