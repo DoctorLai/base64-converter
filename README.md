@@ -57,7 +57,7 @@ Please note: this is the open source version of this online tool: [Base64 Encode
 
 ## 🛠 Installation
  
-To run the tool locally:
+To run the tool locally with [Node.js](https://nodejs.org/) 24:
  
 1. Clone the repository:
 ```bash
@@ -70,7 +70,7 @@ cd base64-converter
 npm install
 ```
 
-3. Start the development server:
+3. Start the development server, then open [http://localhost:5173/base64-converter/](http://localhost:5173/base64-converter/) in your browser:
 ```bash
 npm run dev
 ```
@@ -101,8 +101,6 @@ npm run lint:fix
 ```bash
 npm run check
 ```
-
-8. Open [http://localhost:5173/base64-converter/](http://localhost:5173/base64-converter/) in your browser.
 
 ## 📦 Available Scripts
 
