@@ -29,6 +29,7 @@ body {
 /* Layout */
 .app,
 .container {
+  box-sizing: border-box;
   min-height: 100vh;
   padding: 1rem;
   transition: var(--transition-fade);

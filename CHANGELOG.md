@@ -58,8 +58,9 @@ versioned packages, releases are dated (`YYYY.M.D`).
   get Traditional Chinese instead of Simplified Chinese.
 - In Arabic, Persian, and Urdu, Base64 such as `SGVsbG8=` is no longer shown with
   its `=` at the start.
-- The page no longer scrolls sideways, and the footer has enough contrast in
-  both themes.
+- The page no longer scrolls sideways, or down when everything fits, and the
+  footer has enough contrast in both themes.
+- The **Copy** buttons no longer say "Copied!" when the browser could not copy.
 
 ### Security
 

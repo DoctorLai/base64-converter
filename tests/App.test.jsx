@@ -217,6 +217,19 @@ describe('Copy to clipboard', () => {
     ).toBeInTheDocument();
   });
 
+  it('does not confirm a copy when the browser has no clipboard', () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: undefined,
+      configurable: true,
+    });
+    render(<App />);
+    fireEvent.change(screen.getByPlaceholderText(INPUT), {
+      target: { value: 'abc' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Input' }));
+    expect(screen.queryByRole('button', { name: /Copied/ })).toBeNull();
+  });
+
   it('copies the source input text', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {

@@ -201,9 +201,7 @@ export default function App({ prerenderLang }) {
   const copyToClipboard = async (text, field) => {
     if (!text) return;
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-      }
+      await navigator.clipboard.writeText(text);
       setCopiedField(field);
       setTimeout(() => {
         setCopiedField((current) => (current === field ? null : current));
@@ -329,7 +327,7 @@ export default function App({ prerenderLang }) {
         />
       </main>
 
-      <footer>
+      <footer lang='en' dir='ltr'>
         <p>
           Made with ❤️ by{' '}
           <a
