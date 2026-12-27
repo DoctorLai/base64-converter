@@ -1,5 +1,8 @@
 {
   "title": "Base64-converter",
+  "pageTitle": "Base64-encoder/-decoder met ondersteuning voor bestanden",
+  "description": "Een eenvoudige webapp voor het coderen en decoderen van tekst en bestanden in Base64-formaat.",
+  "keywords": "Base64, Base64-encoder, Base64-decoder, bestanden uploaden, webapp",
   "encode": "Coderen",
   "decode": "Decoderen",
   "loadFile": "Bestand laden",

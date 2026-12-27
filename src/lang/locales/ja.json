@@ -1,5 +1,8 @@
 {
   "title": "Base64 コンバーター",
+  "pageTitle": "Base64 エンコーダー/デコーダー（ファイル対応）",
+  "description": "テキストやファイルを Base64 形式でエンコード・デコードできるシンプルな Web アプリです。",
+  "keywords": "Base64, Base64 エンコード, Base64 デコード, ファイルアップロード, Web アプリ",
   "encode": "エンコード",
   "decode": "デコード",
   "loadFile": "ファイルを読み込む",

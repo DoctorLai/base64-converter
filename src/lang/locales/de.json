@@ -1,5 +1,8 @@
 {
   "title": "Base64-Konverter",
+  "pageTitle": "Base64-Encoder/-Decoder mit Dateiunterstützung",
+  "description": "Eine einfache Webanwendung zum Kodieren und Dekodieren von Text und Dateien im Base64-Format.",
+  "keywords": "Base64, Base64-Encoder, Base64-Decoder, Datei-Upload, Webanwendung",
   "encode": "Kodieren",
   "decode": "Dekodieren",
   "loadFile": "Datei laden",

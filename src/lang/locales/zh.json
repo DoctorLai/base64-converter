@@ -1,5 +1,8 @@
 {
   "title": "Base64 转换器",
+  "pageTitle": "Base64 编码/解码工具（支持文件）",
+  "description": "一款简单的网页应用，可对文本和文件进行 Base64 编码和解码。",
+  "keywords": "Base64, Base64 编码, Base64 解码, 文件上传, 网页应用",
   "encode": "编码",
   "decode": "解码",
   "loadFile": "加载文件",

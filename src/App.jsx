@@ -5,27 +5,56 @@ import {
   isLikelyText,
   arrayBufferToBase64,
 } from './functions';
-import { t, isRTL, getLanguageOptions, resolveInitialLang } from './lang';
+import {
+  t,
+  DOCS_URL,
+  getLanguageOptions,
+  langFromPath,
+  langUrl,
+  resolveInitialLang,
+  setPageLang,
+} from './lang';
 import pkg from '../package.json';
-import './App.css';
 
 const LANGUAGE_OPTIONS = getLanguageOptions();
 
 const byteLength = (text) => new TextEncoder().encode(text).length;
 
-export default function App() {
+// localStorage throws when the browser blocks it. The app works without it.
+const loadSetting = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const saveSetting = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+};
+
+// `prerenderLang` is only passed at build time, when renderPages.jsx renders a
+// language's static page and there is no browser state to read.
+export default function App({ prerenderLang }) {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [copiedField, setCopiedField] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode');
+    if (prerenderLang) return false;
+    const saved = loadSetting('darkMode');
     return saved === 'true';
   });
-  const [lang, setLang] = useState(() =>
-    resolveInitialLang(
-      localStorage.getItem('lang'),
-      typeof navigator !== 'undefined' ? navigator.language : undefined
-    )
+  const [lang, setLang] = useState(
+    () =>
+      prerenderLang ??
+      resolveInitialLang(
+        langFromPath(location.pathname) ?? loadSetting('lang'),
+        typeof navigator !== 'undefined' ? navigator.language : undefined
+      )
   );
 
   const fileInputRef = useRef(null);
@@ -35,25 +64,31 @@ export default function App() {
   const tr = (key) => t(lang, key);
 
   useEffect(() => {
-    localStorage.setItem('darkMode', darkMode);
+    saveSetting('darkMode', darkMode);
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem('lang', lang);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = isRTL(lang) ? 'rtl' : 'ltr';
-    }
+    setPageLang(document, lang);
   }, [lang]);
+
+  // Save only an explicit choice, so that opening a link to another language's
+  // page does not replace it.
+  const changeLang = (code) => {
+    setLang(code);
+    saveSetting('lang', code);
+    history.replaceState(
+      history.state,
+      '',
+      new URL(langUrl(code)).pathname + location.search + location.hash
+    );
+  };
 
   const encodeBase64 = () => {
     try {
       const encoded = encodeToBase64(unescape(encodeURIComponent(input)));
       setOutput(encoded);
-      binaryOutputRef.current = Uint8Array.from(encoded, (c) =>
-        c.charCodeAt(0)
-      );
-      outputTypeRef.current = 'text';
+      binaryOutputRef.current = null;
+      outputTypeRef.current = null;
     } catch (error) {
       setOutput('Error encoding to Base64: ' + error.message);
       binaryOutputRef.current = null;
@@ -71,9 +106,7 @@ export default function App() {
       const bytes = Uint8Array.from(binaryStr, (c) => c.charCodeAt(0));
       const decoded = new TextDecoder('utf-8').decode(bytes);
       setOutput(decoded);
-      binaryOutputRef.current = Uint8Array.from(decoded, (c) =>
-        c.charCodeAt(0)
-      );
+      binaryOutputRef.current = bytes;
 
       if (isLikelyText(decoded)) {
         outputTypeRef.current = 'text';
@@ -96,6 +129,8 @@ export default function App() {
   const onFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    // Otherwise choosing the same file again would not fire a change event.
+    e.target.value = '';
 
     const reader = new FileReader();
 
@@ -109,21 +144,8 @@ export default function App() {
           const decoded = decodeFromBase64(base64);
           const binary = Uint8Array.from(decoded, (c) => c.charCodeAt(0));
           binaryOutputRef.current = binary;
-          outputTypeRef.current = 'binary';
-
-          // Check if the decoded content is likely text
-          const isText = isLikelyText(decoded);
-
-          if (isText) {
-            outputTypeRef.current = 'text';
-            // utf-8
-            const utf8Decoder = new TextDecoder('utf-8');
-            const decodedText = utf8Decoder.decode(binary);
-            setOutput(decodedText);
-          } else {
-            outputTypeRef.current = 'binary';
-            setOutput(decoded);
-          }
+          outputTypeRef.current = isLikelyText(decoded) ? 'text' : 'binary';
+          setOutput(new TextDecoder('utf-8').decode(binary));
         } catch {
           setOutput('Error decoding .b64 file.');
           binaryOutputRef.current = null;
@@ -139,6 +161,7 @@ export default function App() {
         setInput('');
         setOutput(base64);
         binaryOutputRef.current = null;
+        outputTypeRef.current = null;
       };
       reader.readAsArrayBuffer(file);
     }
@@ -178,9 +201,7 @@ export default function App() {
   const copyToClipboard = async (text, field) => {
     if (!text) return;
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-      }
+      await navigator.clipboard.writeText(text);
       setCopiedField(field);
       setTimeout(() => {
         setCopiedField((current) => (current === field ? null : current));
@@ -199,7 +220,8 @@ export default function App() {
   };
 
   const handleInputKeyDown = (e) => {
-    if (e.key !== 'Tab') return;
+    // Shift+Tab still moves focus, so keyboard users can leave the box.
+    if (e.key !== 'Tab' || e.shiftKey) return;
     e.preventDefault();
     const target = e.target;
     const start = target.selectionStart;
@@ -212,7 +234,7 @@ export default function App() {
 
   return (
     <div className={`container ${darkMode ? 'dark' : 'light'}`}>
-      <div>
+      <main>
         <div className='top-bar'>
           <h1>{`🔐 ${tr('title')}`}</h1>
           <label className='language-picker'>
@@ -221,7 +243,7 @@ export default function App() {
               className='language-select'
               aria-label={tr('language')}
               value={lang}
-              onChange={(e) => setLang(e.target.value)}
+              onChange={(e) => changeLang(e.target.value)}
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -303,9 +325,9 @@ export default function App() {
           ref={fileInputRef}
           onChange={onFileChange}
         />
-      </div>
+      </main>
 
-      <footer>
+      <footer lang='en' dir='ltr'>
         <p>
           Made with ❤️ by{' '}
           <a
@@ -345,6 +367,24 @@ export default function App() {
             rel='noopener noreferrer'
           >
             Base64 Encoder/Decoder
+          </a>
+        </p>
+        <p>
+          <a
+            href={new URL(DOCS_URL).pathname}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Tutorial
+          </a>
+        </p>
+        <p>
+          <a
+            href='https://github.com/DoctorLai/base64-converter/blob/main/PRIVACY.md'
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Privacy Policy
           </a>
         </p>
         <p className='app-version' data-testid='app-version'>

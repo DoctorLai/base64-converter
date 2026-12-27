@@ -11,9 +11,10 @@
   --color-dark-text: #ffffff;
   --color-dark-textarea-bg: #1e1e1e;
   --color-dark-textarea-border: #444;
+  --color-dark-footer-text: #bbb;
 
   /* Links */
-  --color-link: #007bff;
+  --color-link: #0069d9;
   --color-link-hover: #0056b3;
 
   /* Transitions */
@@ -28,6 +29,7 @@ body {
 /* Layout */
 .app,
 .container {
+  box-sizing: border-box;
   min-height: 100vh;
   padding: 1rem;
   transition: var(--transition-fade);
@@ -62,6 +64,7 @@ body {
 /* Textareas */
 textarea,
 .textarea {
+  box-sizing: border-box;
   width: 100%;
   height: 200px;
   padding: 0.5rem;
@@ -87,6 +90,14 @@ textarea,
   background-color: #fff;
   border-color: var(--color-light-textarea-border);
   color: var(--color-light-text);
+}
+
+/* On right-to-left pages, let each line set its own order. Otherwise "SGVsbG8="
+   is shown as "=SGVsbG8". Stay right-aligned, clear of the Copy button. Skip
+   this while the placeholder is shown, because Firefox would not draw it. */
+[dir='rtl'] textarea:not(:placeholder-shown) {
+  unicode-bidi: plaintext;
+  text-align: right;
 }
 
 /* Buttons and File Button */
@@ -175,6 +186,10 @@ footer p {
   color: var(--color-light-footer-text);
 }
 
+.container.dark footer p {
+  color: var(--color-dark-footer-text);
+}
+
 footer a {
   text-decoration: none;
   font-weight: bold;
@@ -238,7 +253,7 @@ footer a.link {
 .copy-button {
   position: absolute;
   top: 0.5rem;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   margin: 0;
   padding: 0.3rem 0.6rem;
   font-size: 0.85rem;
@@ -254,6 +269,6 @@ footer a.link {
 .app-version {
   margin-top: 1rem;
   font-size: 0.8rem;
-  opacity: 0.6;
+  opacity: 0.85;
   font-family: monospace;
 }

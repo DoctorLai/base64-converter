@@ -1,5 +1,8 @@
 {
   "title": "Base64 Converter",
+  "pageTitle": "Base64 Encoder/Decoder with File Support",
+  "description": "A simple web/react application for encoding and decoding text/files in Base64 format.",
+  "keywords": "Base64, Base64 Encoder, Base64 Decoder, File Upload, Web Application, React WebApp, Javascript",
   "encode": "Encode",
   "decode": "Decode",
   "loadFile": "Load File",

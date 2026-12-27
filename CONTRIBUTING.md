@@ -25,7 +25,7 @@ uphold it.
 
 1. **Fork** the repository and clone your fork.
 2. Make sure you are using the Node.js version in [`.nvmrc`](.nvmrc)
-   (Node 20+). If you use `nvm`, run `nvm use`.
+   (Node 24.15.0 or later in the 24.x series). If you use `nvm`, run `nvm install`.
 3. Install dependencies:
 
    ```bash
@@ -92,7 +92,9 @@ To add or improve a language:
 2. Add the language's native display name to `languageNames` in
    [`src/lang/translations.js`](src/lang/translations.js) — and add its code to
    `RTL_LANGUAGES` there if it is written right-to-left.
-3. Run `npm run test` — the i18n tests verify that every locale defines all keys.
+3. For a new language, update the number of languages in the
+   [README](README.md) and in [`tests/i18n.test.js`](tests/i18n.test.js).
+4. Run `npm run test` — the i18n tests verify that every locale defines all keys.
 
 ## Commit Messages
 

@@ -1,5 +1,8 @@
 {
   "title": "Conversor Base64",
+  "pageTitle": "Codificador/decodificador Base64 com suporte a arquivos",
+  "description": "Um aplicativo web simples para codificar e decodificar texto e arquivos no formato Base64.",
+  "keywords": "Base64, codificador Base64, decodificador Base64, upload de arquivos, aplicativo web",
   "encode": "Codificar",
   "decode": "Decodificar",
   "loadFile": "Carregar arquivo",

@@ -1,5 +1,8 @@
 {
   "title": "Base64 변환기",
+  "pageTitle": "Base64 인코더/디코더 (파일 지원)",
+  "description": "텍스트와 파일을 Base64 형식으로 인코딩하고 디코딩하는 간단한 웹 앱입니다.",
+  "keywords": "Base64, Base64 인코딩, Base64 디코딩, 파일 업로드, 웹 앱",
   "encode": "인코딩",
   "decode": "디코딩",
   "loadFile": "파일 불러오기",
