@@ -8,6 +8,9 @@ import {
 
 const SITE_URL = `${homepage}/`;
 
+// The tutorial, docs/index.html, which is in English only.
+export const DOCS_URL = `${SITE_URL}docs/`;
+
 /**
  * Translate a key for the given language, falling back to the default
  * language and finally to the key itself if it is missing.
@@ -78,6 +81,8 @@ export function resolveInitialLang(saved, browserLang) {
       const bcp47 = `${primary.toLowerCase()}-${region.toUpperCase()}`;
       if (isSupported(bcp47)) return bcp47;
     }
+    // These are Traditional Chinese too, but share only "zh" with "zh-TW".
+    if (/^zh-(hant|hk|mo)\b/i.test(browserLang)) return 'zh-TW';
     if (primary && isSupported(primary.toLowerCase())) {
       return primary.toLowerCase();
     }

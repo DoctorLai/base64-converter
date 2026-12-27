@@ -36,6 +36,9 @@ describe('renderPages', () => {
       expect(doc.querySelector('h1').textContent).toContain(strings.title);
       expect(doc.body.textContent, lang).toContain(strings.decode);
       expect(doc.querySelector('footer a[href$="/PRIVACY.md"]')).toBeTruthy();
+      expect(
+        doc.querySelector('footer a[href="/base64-converter/docs/"]')
+      ).toBeTruthy();
     }
   });
 
@@ -56,14 +59,12 @@ describe('renderPages', () => {
     }
   });
 
-  it('lists every page once in the sitemap', () => {
+  it('lists every page and the tutorial once in the sitemap', () => {
     const locs = parse(files['sitemap.xml'], 'text/xml').querySelectorAll(
       'urlset > url > loc'
     );
     expect([...locs].map((loc) => loc.textContent).sort()).toEqual(
-      Object.values(paths)
-        .map((path) => SITE + path)
-        .sort()
+      [...Object.values(paths), 'docs/'].map((path) => SITE + path).sort()
     );
   });
 

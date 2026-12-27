@@ -131,6 +131,19 @@ describe('Clear and dark mode', () => {
       screen.getByRole('button', { name: /Light Mode/ })
     ).toBeInTheDocument();
   });
+
+  it('works when the browser blocks localStorage', () => {
+    const deny = () => {
+      throw new DOMException('Access is denied', 'SecurityError');
+    };
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(deny);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(deny);
+    render(<App />);
+    fireEvent.change(screen.getByRole('combobox'), {
+      target: { value: 'fr' },
+    });
+    expect(screen.getByRole('button', { name: /Encoder/ })).toBeInTheDocument();
+  });
 });
 
 describe('Internationalization', () => {
@@ -204,6 +217,19 @@ describe('Copy to clipboard', () => {
     ).toBeInTheDocument();
   });
 
+  it('does not confirm a copy when the browser has no clipboard', () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: undefined,
+      configurable: true,
+    });
+    render(<App />);
+    fireEvent.change(screen.getByPlaceholderText(INPUT), {
+      target: { value: 'abc' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Input' }));
+    expect(screen.queryByRole('button', { name: /Copied/ })).toBeNull();
+  });
+
   it('copies the source input text', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
@@ -233,6 +259,16 @@ describe('File handling', () => {
     );
   });
 
+  it('shows non-ASCII text from a .b64 file', async () => {
+    render(<App />);
+    const fileInput = document.querySelector('input[type="file"]');
+    const file = new File(['aMOpbGxvIOS9oOWlvQ=='], 'utf8.b64');
+    fireEvent.change(fileInput, { target: { files: [file] } });
+    await waitFor(() =>
+      expect(screen.getByPlaceholderText(OUTPUT)).toHaveValue('héllo 你好')
+    );
+  });
+
   it('loads and encodes a non-b64 file', async () => {
     render(<App />);
     const fileInput = document.querySelector('input[type="file"]');
@@ -250,19 +286,16 @@ describe('File handling', () => {
     expect(screen.getByPlaceholderText(OUTPUT)).toHaveValue('');
   });
 
-  it('saves the encoded output to a file', () => {
-    URL.createObjectURL = vi.fn(() => 'blob:mock');
-    const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => {});
+  it('saves encoded text as .b64, so that Load File decodes it', async () => {
+    const saved = mockSave();
     render(<App />);
     fireEvent.change(screen.getByPlaceholderText(INPUT), {
       target: { value: 'abc' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Encode/ }));
     fireEvent.click(screen.getByRole('button', { name: /Save File/ }));
-    expect(URL.createObjectURL).toHaveBeenCalled();
-    expect(clickSpy).toHaveBeenCalled();
+    expect(saved.filename).toBe('output.b64');
+    expect(await saved.blob.text()).toBe('YWJj');
   });
 
   it('saves decoded text output as a text file', () => {
@@ -349,6 +382,17 @@ describe('Tab support', () => {
     input.focus();
     fireEvent.keyDown(input, { key: 'Tab' });
     expect(input.value).toBe('\t');
+  });
+
+  it('lets Shift+Tab move focus out of the input', () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(INPUT);
+    const notCancelled = fireEvent.keyDown(input, {
+      key: 'Tab',
+      shiftKey: true,
+    });
+    expect(notCancelled).toBe(true);
+    expect(input).toHaveValue('');
   });
 
   it('ignores other keys', () => {

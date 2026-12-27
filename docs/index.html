@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Base64 Tutorial: How to Encode and Decode Text and Files</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to encode and decode text and files with Base64, how Base64 works, how to use it in JavaScript, Python, or a terminal, and how to fix errors."
+    />
+    <meta
+      name="keywords"
+      content="Base64 tutorial, how to decode Base64, how to encode a file to Base64, Base64 to file, how Base64 works, Base64 padding, URL-safe Base64"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/base64-converter/docs/"
+    />
+    <link rel="stylesheet" href="/src/App.css" />
+    <style>
+      /* The theme cannot change on this page, so do not fade into it on load. */
+      body.container {
+        transition: none;
+      }
+
+      main,
+      footer {
+        max-width: 45rem;
+        margin-inline: auto;
+      }
+
+      li,
+      p {
+        line-height: 1.5;
+      }
+
+      main a {
+        color: var(--color-link);
+      }
+
+      code {
+        overflow-wrap: anywhere;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 0.75rem;
+        border: 1px solid #888;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="container light">
+    <script>
+      // Match the theme chosen in the app.
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.replace('light', 'dark');
+      }
+    </script>
+    <main>
+      <h1>Base64 tutorial</h1>
+      <p>
+        Base64 writes any data, such as text, images, or PDFs, using only
+        letters, digits, and a few symbols. That lets the data pass through
+        places that accept only text, such as email, JSON, and HTML. This page
+        shows how to convert text and files, how Base64 works, and how to fix
+        errors. <a href="../">Open the converter</a>
+      </p>
+
+      <h2>Encode or decode text</h2>
+      <ol>
+        <li>
+          Open the <a href="../">converter</a> and type or paste your text into
+          the first box.
+        </li>
+        <li>
+          Select <strong>→ Encode</strong> to turn it into Base64, or
+          <strong>← Decode</strong> to turn Base64 back into text. The result
+          appears in the second box.
+        </li>
+        <li>Select <strong>Copy</strong> in the second box.</li>
+      </ol>
+      <p>
+        For example, <code>Hello, World!</code> becomes
+        <code>SGVsbG8sIFdvcmxkIQ==</code>. Text in any language works, and so do
+        emoji.
+      </p>
+
+      <h2>Encode a file</h2>
+      <ol>
+        <li>
+          Select <strong>Load File</strong> and choose a file, such as an image.
+          Its Base64 appears in the second box.
+        </li>
+        <li>
+          Select <strong>Copy</strong>, or select <strong>Save File</strong> to
+          download the Base64 as <code>output.b64</code>.
+        </li>
+      </ol>
+      <p>
+        To put a small image straight into a web page, add its type in front of
+        the Base64:
+      </p>
+      <pre><code>&lt;img src="data:image/png;base64,iVBORw0KGgo…" alt="Logo"&gt;</code></pre>
+
+      <h2>Decode a file</h2>
+      <ol>
+        <li>
+          Select <strong>Load File</strong> and choose a file whose name ends in
+          <code>.b64</code>. If you have the Base64 as text, paste it into the
+          first box and select <strong>← Decode</strong> instead.
+        </li>
+        <li>
+          Select <strong>Save File</strong>. Text that uses only plain English
+          characters is saved as <code>output.txt</code>, and everything else as
+          <code>output.bin</code>.
+        </li>
+        <li>
+          Rename the file to its original type, such as <code>photo.png</code>.
+          Base64 does not store the file name.
+        </li>
+      </ol>
+      <p>
+        Images and other binary files look like random characters in the second
+        box, but the saved file is an exact copy of the original.
+      </p>
+
+      <h2>How Base64 works</h2>
+      <p>
+        Base64 has 64 characters: <code>A</code>–<code>Z</code>,
+        <code>a</code>–<code>z</code>, <code>0</code>–<code>9</code>,
+        <code>+</code>, and <code>/</code>. It takes three bytes at a time,
+        splits their 24 bits into four groups of six, and writes each group as
+        one character:
+      </p>
+      <pre>
+Text    C        a        t
+Bytes   01000011 01100001 01110100
+Groups  010000 110110 000101 110100
+Values  16     54     5      52
+Base64  Q      2      F      0</pre>
+      <p>
+        If only one or two bytes are left at the end, <code>=</code> signs fill
+        the gap: <code>Ca</code> becomes <code>Q2E=</code> and
+        <code>C</code> becomes <code>Qw==</code>. Because three bytes become
+        four characters, Base64 is about a third larger than the original data.
+      </p>
+
+      <h2>Base64 in code</h2>
+      <p>In JavaScript:</p>
+      <pre><code>const bytes = new TextEncoder().encode('héllo');
+const base64 = btoa(String.fromCharCode(...bytes)); // 'aMOpbGxv'
+
+const decoded = Uint8Array.from(atob(base64), (c) =&gt; c.charCodeAt(0));
+const text = new TextDecoder().decode(decoded); // 'héllo'</code></pre>
+      <p>In Python:</p>
+      <pre><code>import base64
+
+encoded = base64.b64encode('héllo'.encode())  # b'aMOpbGxv'
+text = base64.b64decode(encoded).decode()  # 'héllo'</code></pre>
+      <p>In a Linux or macOS terminal:</p>
+      <pre><code>base64 &lt; photo.png &gt; photo.b64
+base64 --decode &lt; photo.b64 &gt; photo.png</code></pre>
+
+      <h2>Fix decoding errors</h2>
+      <p>
+        <strong>Invalid Base64 length</strong>,
+        <strong>Invalid Base64 content</strong>, and
+        <strong>Error decoding .b64 file</strong> mean that the input is not
+        complete, standard Base64. Spaces and line breaks are fine, so check
+        these instead:
+      </p>
+      <ul>
+        <li>
+          Remove anything around the Base64, such as
+          <code>data:image/png;base64,</code> at the start or a
+          <code>-----BEGIN CERTIFICATE-----</code> line.
+        </li>
+        <li>
+          Web addresses and tokens often use URL-safe Base64. Replace each
+          <code>-</code> with <code>+</code> and each <code>_</code> with
+          <code>/</code>.
+        </li>
+        <li>
+          If the <code>=</code> signs at the end are missing, add one or two
+          until the number of characters is a multiple of four.
+        </li>
+        <li>Copy the Base64 again in case part of it was cut off.</li>
+      </ul>
+
+      <h2>Is Base64 secure?</h2>
+      <p>
+        No. Base64 is not encryption. There is no key, so anyone can decode it.
+        Do not use it to hide passwords or private data.
+      </p>
+
+      <h2>Your text and files are not uploaded</h2>
+      <p>
+        The converter runs in your browser and never sends your text or files to
+        a server. They are gone when you close or reload the page. Only your
+        language and theme are remembered.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/DoctorLai/base64-converter/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run or change the converter yourself, read the
+        <a href="https://github.com/DoctorLai/base64-converter#readme">README</a
+        >.
+      </p>
+    </main>
+    <footer>
+      <p>
+        <a
+          href="https://github.com/DoctorLai/base64-converter/blob/main/PRIVACY.md"
+          >Privacy Policy</a
+        >
+        ·
+        <a href="https://www.google.com/settings/ads"
+          >Opt out of personalized ads</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>
