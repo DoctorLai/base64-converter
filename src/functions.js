@@ -24,7 +24,7 @@ function decodeFromBase64(base64Str) {
 }
 
 function isLikelyText(content) {
-  let text = '';
+  let text;
 
   if (typeof content === 'string') {
     text = content;
