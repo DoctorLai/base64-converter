@@ -92,8 +92,9 @@ textarea,
 }
 
 /* On right-to-left pages, let each line set its own order. Otherwise "SGVsbG8="
-   is shown as "=SGVsbG8". Stay right-aligned, clear of the Copy button. */
-[dir='rtl'] textarea {
+   is shown as "=SGVsbG8". Stay right-aligned, clear of the Copy button. Skip
+   this while the placeholder is shown, because Firefox would not draw it. */
+[dir='rtl'] textarea:not(:placeholder-shown) {
   unicode-bidi: plaintext;
   text-align: right;
 }
