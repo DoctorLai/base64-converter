@@ -69,6 +69,8 @@ versioned packages, releases are dated (`YYYY.M.D`).
   `npm audit` now reports none. The published site never included code from any
   of them.
 - The CI workflow's `GITHUB_TOKEN` is now read-only.
+- Language codes in page addresses are now URL-encoded, which resolves a CodeQL
+  alert.
 
 ## [2026.7.11]
 

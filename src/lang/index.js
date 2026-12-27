@@ -98,7 +98,9 @@ export function resolveInitialLang(saved, browserLang) {
  * @returns {string}
  */
 export function langUrl(lang) {
-  return lang === DEFAULT_LANG ? SITE_URL : `${SITE_URL}${lang}/`;
+  return lang === DEFAULT_LANG
+    ? SITE_URL
+    : `${SITE_URL}${encodeURIComponent(lang)}/`;
 }
 
 /**
